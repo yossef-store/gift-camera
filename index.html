@@ -2,28 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0a0510" />
 <title>هدية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pink:#ff4d7e;
-    --rose:#ff2d55;
-    --soft:#ffd6e2;
-    --glass:rgba(20,8,18,.55);
-    --stroke:rgba(255,255,255,.16);
-  }
+  :root{ --glass:rgba(20,8,18,.55); --stroke:rgba(255,255,255,.16); }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#0a0510;color:#fff;
-    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;}
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',sans-serif;}
 
-  /* خلفية الاحتياطي (لما الكاميرا مش متاحة) */
-  #bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .8s;
-    background:
-      radial-gradient(70% 55% at 50% 35%, #3a0f2a 0%, #1a0718 45%, #07030a 100%);}
+  #bg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;opacity:0;transition:opacity .8s;
+    background:radial-gradient(70% 55% at 50% 35%, #3a0f2a 0%, #1a0718 45%, #07030a 100%);}
   #bg.on{opacity:1}
   #bg::before,#bg::after{content:'';position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
   #bg::before{width:60vw;height:60vw;left:-10vw;top:8vh;background:radial-gradient(circle,#ff3f78,transparent 70%);animation:float1 11s ease-in-out infinite}
@@ -31,44 +20,51 @@
   @keyframes float1{50%{transform:translate(6vw,4vh) scale(1.15)}}
   @keyframes float2{50%{transform:translate(-5vw,-5vh) scale(1.1)}}
 
-  #cam{position:fixed;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:none;
+  #cam{position:fixed;left:0;top:0;z-index:1;width:100%;height:100%;object-fit:cover;display:none;
     transform:scaleX(-1);background:#000}
   #cam.on{display:block}
-  #veil{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;
+  #veil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;
     background:radial-gradient(110% 75% at 50% 45%, rgba(10,2,12,.05) 30%, rgba(10,2,12,.62) 100%),
                linear-gradient(180deg, rgba(10,2,12,.45), rgba(10,2,12,0) 30%, rgba(10,2,12,.75))}
   #veil.on{opacity:1}
-  #stage{position:fixed;inset:0;z-index:3}
+  #stage{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3}
   #stage canvas{display:block;width:100%;height:100%}
 
-  /* ---------------- بوابة الهدية ---------------- */
-  #gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:16px;padding:30px;text-align:center;transition:opacity .7s, transform .7s;
+  /* القلب البديل: بيظهر على طول، والـ 3D بيستبدله لما يشتغل */
+  #heartCss{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3;display:none;
+    align-items:center;justify-content:center;padding-bottom:16vh;pointer-events:none}
+  body.css-heart #heartCss{display:flex}
+  #heartCss svg{width:56vw;max-width:320px;height:auto;display:block;
+    filter:drop-shadow(0 0 40px rgba(255,61,110,.8));animation:beat 1.15s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(.98)}36%{transform:scale(1.06)}}
+
+  #gate{position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;
+    transition:opacity .7s, transform .7s;
     background:radial-gradient(75% 60% at 50% 32%, #2b0a24 0%, #120512 55%, #060208 100%);}
   #gate.out{opacity:0;transform:scale(1.06);pointer-events:none}
-  #gate .heart{width:110px;height:110px;position:relative;filter:drop-shadow(0 0 34px rgba(255,61,110,.75));
-    animation:beat 1.5s ease-in-out infinite}
+  #gate .heart{width:110px;height:110px;filter:drop-shadow(0 0 34px rgba(255,61,110,.75));animation:beat 1.5s ease-in-out infinite}
   #gate .heart svg{width:100%;height:100%;display:block}
-  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(.98)}36%{transform:scale(1.06)}}
   #gate h1{margin:2px 0 0;font-size:15px;font-weight:600;color:#e9b9c9;letter-spacing:.4px}
-  #gate h2{margin:0;font-size:34px;font-weight:800;line-height:1.4;color:#fff;
-    text-shadow:0 0 26px rgba(255,80,130,.55)}
+  #gate h2{margin:0;font-size:34px;font-weight:800;line-height:1.4;color:#fff;text-shadow:0 0 26px rgba(255,80,130,.55)}
   #gate p{margin:0;max-width:320px;color:#c8a6b5;font-size:14px;line-height:1.9}
   #openBtn{margin-top:8px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;color:#fff;
     padding:16px 44px;border-radius:999px;background:linear-gradient(135deg,#ff4d7e,#b92b8f);
-    box-shadow:0 14px 40px rgba(255,61,110,.42);transition:transform .15s}
+    box-shadow:0 14px 40px rgba(255,61,110,.42);transition:transform .15s;-webkit-appearance:none}
   #openBtn:active{transform:scale(.96)}
   #gate small{color:#a98a9c;font-size:11.5px;max-width:300px;line-height:1.9}
 
-  /* ---------------- واجهة المشهد ---------------- */
-  #ui{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;
-    padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  #ui{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;
+    justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
     opacity:0;pointer-events:none;transition:opacity .8s}
-  #ui.on{opacity:1}
+  #ui.on{opacity:1;pointer-events:auto}
   #ui .top{display:flex;justify-content:center}
-  #ui .tag{background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(14px);
-    border-radius:999px;padding:6px 14px;font-size:12px;color:#ffd7e3}
+  #ui .tag{background:var(--glass);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);border-radius:999px;padding:6px 14px;font-size:12px;color:#ffd7e3}
   #ui .bottom{display:flex;flex-direction:column;gap:12px;align-items:center}
+  #hint{max-width:420px;text-align:center;font-size:12.5px;line-height:1.8;color:#ffd0dc;
+    background:rgba(30,8,22,.62);border:1px solid rgba(255,120,160,.28);border-radius:14px;
+    padding:9px 12px;display:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   #caption{max-width:520px;text-align:center;font-size:16px;line-height:2;color:#fff;
     text-shadow:0 3px 18px rgba(0,0,0,.85);min-height:44px;padding:0 6px;
     opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
@@ -77,14 +73,13 @@
   #sign.on{opacity:1}
   .row{display:flex;gap:10px;align-items:center;justify-content:center}
   .btn{width:50px;height:50px;border-radius:50%;border:1px solid var(--stroke);background:var(--glass);
-    backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;font-size:19px;cursor:pointer;transition:.18s}
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.18s;
+    -webkit-appearance:none;font-family:inherit}
   .btn:active{transform:scale(.93)}
-  .btn.primary{white-space:nowrap;width:auto;border-radius:999px;padding:0 22px;height:50px;font-family:inherit;font-size:14px;font-weight:600;
+  .btn.primary{white-space:nowrap;width:auto;border-radius:999px;padding:0 22px;height:50px;font-size:14px;font-weight:600;
     background:linear-gradient(135deg,rgba(255,77,126,.9),rgba(185,43,143,.9));border-color:transparent;
-    box-shadow:0 10px 30px rgba(255,61,110,.35);gap:8px;display:flex;align-items:center}
-  #hint{max-width:420px;text-align:center;font-size:12.5px;line-height:1.8;color:#ffd0dc;
-    background:rgba(30,8,22,.62);border:1px solid rgba(255,120,160,.28);border-radius:14px;
-    padding:9px 12px;display:none;backdrop-filter:blur(10px)}
+    box-shadow:0 10px 30px rgba(255,61,110,.35);gap:8px}
 </style>
 </head>
 <body>
@@ -93,6 +88,15 @@
 <div id="veil"></div>
 <div id="stage"></div>
 
+<div id="heartCss" aria-hidden="true">
+  <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="fg" x1="0" y1="0" x2="32" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9dbb"/><stop offset=".5" stop-color="#ff2d55"/><stop offset="1" stop-color="#a8125f"/>
+    </linearGradient></defs>
+    <path d="M16 28.5S0 19.2 0 9.9C0 4.4 4.4 0 9.9 0 13 0 15.1 1.5 16 3.2 16.9 1.5 19 0 22.1 0 27.6 0 32 4.4 32 9.9c0 9.3-16 18.6-16 18.6Z" fill="url(#fg)"/>
+  </svg>
+</div>
+
 <div id="ui">
   <div class="top"><div class="tag" id="tag">هدية</div></div>
   <div class="bottom">
@@ -100,429 +104,414 @@
     <div id="caption"></div>
     <div id="sign"></div>
     <div class="row">
-      <button class="btn primary" id="playBtn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 12 7l-9 5.5z" fill="#fff"/></svg><span>اسمع الرسالة</span></button>
-      <button class="btn" id="muteBtn" title="الصوت">
+      <button class="btn primary" id="playBtn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 12 7l-9 5.5z" fill="#fff"/></svg><span>اسمع الرسالة</span></button>
+      <button class="btn" id="muteBtn" type="button" aria-label="الصوت">
         <svg class="ic-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
         <svg class="ic-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff" stroke="none"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
       </button>
-      <button class="btn" id="flipBtn" title="تبديل الكاميرا">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
+      <button class="btn" id="camBtn" type="button" aria-label="الكاميرا">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.1-1.7h5.6L15 6h3.5A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-9z"/><circle cx="12" cy="13" r="3.4"/></svg>
       </button>
     </div>
   </div>
 </div>
+
 <div id="gate">
   <div class="heart">
-    <svg viewBox="0 0 32 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="hg" x1="0" y1="0" x2="32" y2="29" gradientUnits="userSpaceOnUse">
         <stop stop-color="#ff8fb1"/><stop offset=".5" stop-color="#ff2d55"/><stop offset="1" stop-color="#b0156b"/>
       </linearGradient></defs>
       <path d="M16 28.5S0 19.2 0 9.9C0 4.4 4.4 0 9.9 0 13 0 15.1 1.5 16 3.2 16.9 1.5 19 0 22.1 0 27.6 0 32 4.4 32 9.9c0 9.3-16 18.6-16 18.6Z" fill="url(#hg)"/>
     </svg>
   </div>
-  <h1 id="gateTo">هدية لـ</h1>
+  <h1>هدية لـ</h1>
   <h2 id="gateName">حبيبتي</h2>
   <p id="gateLine">هدية صغيرة… بس من القلب</p>
-  <button id="openBtn">افتح الكاميرا</button>
+  <button id="openBtn" type="button">افتح الكاميرا</button>
   <small>لو الكاميرا مش متاحة، الهدية هتفتح عادي من غيرها.</small>
 </div>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-/* ============================================================
-   بيانات الهدية — غيّر السطور دي بس لكل عميل
-   ============================================================ */
-const GIFT = {
-  to: 'حبيبتي',                 // اسم اللي بتتهدى
-  from: 'من قلبي',              // التوقيع
-  line: 'هدية صغيرة… بس من القلب',
-  message: 'كل يوم وأنتي معايا بحس إن الدنيا أحلى. وجودك في حياتي أجمل حاجة حصلتلي، وضحكتك هي الحاجة اللي بترجعلي يومي. بحبك.',
-  tag: 'هدية صغيرة',
-  voice: { lang: 'ar-EG', rate: 0.95, pitch: 1.02 }
-};
-
-document.title = 'هدية لـ ' + GIFT.to;
-document.getElementById('gateName').textContent = GIFT.to;
-document.getElementById('gateLine').textContent = GIFT.line;
-document.getElementById('tag').textContent = GIFT.tag;
-document.getElementById('sign').textContent = GIFT.from;
-
-/* ============================================================
-   المشهد
-   ============================================================ */
-const stage = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-stage.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-
-/* بيئة بسيطة عشان القلب يلمع */
-(function env() {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 256;
-  const g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0, '#3a1230');
-  grad.addColorStop(0.45, '#ff9dbb');
-  grad.addColorStop(0.6, '#ff4f7d');
-  grad.addColorStop(1, '#120309');
-  g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
-  g.fillStyle = 'rgba(255,255,255,.95)';
-  g.beginPath(); g.ellipse(150, 70, 70, 34, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = 'rgba(180,160,255,.55)';
-  g.beginPath(); g.ellipse(380, 120, 90, 40, 0, 0, Math.PI * 2); g.fill();
-  const tex = new THREE.CanvasTexture(c);
-  tex.mapping = THREE.EquirectangularReflectionMapping;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  scene.environment = tex;
-})();
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 60);
-camera.position.set(0, 0, 4.4);
-camera.lookAt(0, 0, 0);
-
-scene.add(new THREE.AmbientLight(0xffd9e6, 0.75));
-const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.2, 3, 3.4); scene.add(key);
-const rim = new THREE.DirectionalLight(0xff6b9d, 2.0); rim.position.set(-2.6, -1.2, 1.8); scene.add(rim);
-const back = new THREE.PointLight(0x8b5cff, 3.0, 12); back.position.set(0, 0.4, -2.4); scene.add(back);
-
-/* هالة */
-function radial(inner, outer, size = 256) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
-  grad.addColorStop(0, inner); grad.addColorStop(1, outer);
-  g.fillStyle = grad; g.fillRect(0, 0, size, size);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+<!-- بيانات الهدية: غيّر السطور دي بس لكل عميل -->
+<script id="giftConfig" type="application/json">
+{
+  "to": "حبيبتي",
+  "from": "من قلبي",
+  "line": "هدية صغيرة… بس من القلب",
+  "tag": "هدية صغيرة",
+  "message": "كل يوم وأنتي معايا بحس إن الدنيا أحلى. وجودك في حياتي أجمل حاجة حصلتلي، وضحكتك هي الحاجة اللي بترجعلي يومي. بحبك.",
+  "lang": "ar-EG"
 }
-const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-  map: radial('rgba(255,70,130,.75)', 'rgba(255,70,130,0)'),
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9
-}));
-halo.scale.set(2.4, 2.4, 1);
-halo.position.z = -0.6;
-scene.add(halo);
+</script>
 
-/* القلب */
-const heartShape = new THREE.Shape();
-heartShape.moveTo(0, -0.95);
-heartShape.bezierCurveTo(0.05, -0.7, 1.15, -0.1, 1.15, 0.55);
-heartShape.bezierCurveTo(1.15, 1.05, 0.7, 1.32, 0.36, 1.32);
-heartShape.bezierCurveTo(0.14, 1.32, 0.04, 1.22, 0, 1.12);
-heartShape.bezierCurveTo(-0.04, 1.22, -0.14, 1.32, -0.36, 1.32);
-heartShape.bezierCurveTo(-0.7, 1.32, -1.15, 1.05, -1.15, 0.55);
-heartShape.bezierCurveTo(-1.15, -0.1, -0.05, -0.7, 0, -0.95);
+<!-- ============================================================
+     الأساس: HTML + جافاسكريبت عادي (من غير موديولز ولا 3D ولا كاميرا)
+     ده اللي لازم يشتغل على أي جهاز، iPhone و Android.
+     ============================================================ -->
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = {};
+  try { cfg = JSON.parse($('giftConfig').textContent); } catch (e) { cfg = { message: 'كل سنة وأنتي طيبة.' }; }
+  cfg.lang = cfg.lang || 'ar-EG';
 
-const heartGeo = new THREE.ExtrudeGeometry(heartShape, {
-  depth: 0.5, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.16,
-  bevelSegments: 12, curveSegments: 40
-});
-heartGeo.center();
-heartGeo.scale(0.36, 0.36, 0.36);
+  document.title = 'هدية لـ ' + (cfg.to || '');
+  $('gateName').textContent = cfg.to || 'حبيبتي';
+  $('gateLine').textContent = cfg.line || '';
+  $('tag').textContent = cfg.tag || 'هدية';
+  $('sign').textContent = cfg.from || '';
 
-const heartMat = new THREE.MeshPhysicalMaterial({
-  color: 0xff2f5e, emissive: 0xd1003a, emissiveIntensity: 0.55,
-  roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.15,
-  sheen: 1, sheenColor: 0xffa6c1
-});
-const heart = new THREE.Mesh(heartGeo, heartMat);
-heart.position.y = 0.12;
-scene.add(heart);
+  var gate = $('gate'), ui = $('ui'), caption = $('caption'), sign = $('sign'), hint = $('hint');
+  var playBtn = $('playBtn'), muteBtn = $('muteBtn'), camBtn = $('camBtn');
+  var video = $('cam'), bg = $('bg'), veil = $('veil');
 
-/* لمعة على وش القلب */
-const shine = new THREE.Mesh(
-  new THREE.SphereGeometry(0.13, 24, 18),
-  new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false })
-);
-shine.scale.set(1.1, 0.75, 0.35);
-shine.position.set(-0.16, 0.3, 0.22);
-heart.add(shine);
+  var opened = false, soundOn = true, speaking = false, camOn = false;
+  var stream = null, facing = 'user', voice = null, speechOK = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
 
-/* حبيبات نور حوالين القلب */
-const COUNT = 170;
-const pos = new Float32Array(COUNT * 3);
-const seeds = new Float32Array(COUNT);
-for (let i = 0; i < COUNT; i++) {
-  const r = 0.55 + Math.random() * 0.95;
-  const a = Math.random() * Math.PI * 2;
-  const y = (Math.random() - 0.5) * 1.5;
-  pos[i * 3] = Math.cos(a) * r;
-  pos[i * 3 + 1] = y;
-  pos[i * 3 + 2] = Math.sin(a) * r * 0.6 - 0.3;
-  seeds[i] = Math.random() * Math.PI * 2;
-}
-const pGeo = new THREE.BufferGeometry();
-pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-  size: 0.035, map: radial('rgba(255,255,255,1)', 'rgba(255,190,215,0)', 64),
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  color: 0xffd0de, opacity: 0.75, sizeAttenuation: true
-}));
-scene.add(particles);
+  window.__giftSpeaking = false;
 
-
-
-/* ============================================================
-   الحركة
-   ============================================================ */
-const clock = new THREE.Clock();
-let speaking = false;
-let energy = 0;      // بيزيد وقت الكلام
-
-function beat(t) {
-  // دقة قلب: نبضتين
-  const p = (t % 1.15) / 1.15;
-  const a = Math.exp(-Math.pow((p - 0.08) / 0.07, 2));
-  const b = Math.exp(-Math.pow((p - 0.30) / 0.09, 2)) * 0.6;
-  return a + b;
-}
-
-function animate() {
-  requestAnimationFrame(animate);
-  const t = clock.getElapsedTime();
-  const k = beat(t);
-  const amp = speaking ? 0.085 : 0.05;
-
-  heart.scale.setScalar(1 + k * amp + energy * 0.02);
-  heart.position.y = 0.12 + Math.sin(t * 0.9) * 0.045;
-  heart.rotation.y = Math.sin(t * 0.45) * 0.34;
-  heart.rotation.z = Math.sin(t * 0.62) * 0.05;
-  heart.rotation.x = Math.sin(t * 0.38) * 0.06;
-
-  heartMat.emissiveIntensity = 0.45 + k * 0.35 + energy * 0.15;
-  halo.material.opacity = 0.55 + k * 0.35 + energy * 0.1;
-  halo.scale.setScalar(2.3 + k * 0.22);
-
-
-  const arr = pGeo.attributes.position.array;
-  for (let i = 0; i < COUNT; i++) {
-    arr[i * 3 + 1] += 0.0022 + Math.sin(t + seeds[i]) * 0.0009;
-    if (arr[i * 3 + 1] > 1.0) arr[i * 3 + 1] = -1.0;
+  function pickVoice() {
+    if (!speechOK) return null;
+    var vs = window.speechSynthesis.getVoices() || [], ar = [], i;
+    for (i = 0; i < vs.length; i++) { if ((vs[i].lang || '').toLowerCase().indexOf('ar') === 0) ar.push(vs[i]); }
+    if (!ar.length) return null;
+    for (i = 0; i < ar.length; i++) { if (/ar-EG|egypt|maged|shakir|laila/i.test(ar[i].lang + ' ' + ar[i].name)) return ar[i]; }
+    return ar[0];
   }
-  pGeo.attributes.position.needsUpdate = true;
-  particles.rotation.y = t * 0.06;
+  if (speechOK) {
+    voice = pickVoice();
+    window.speechSynthesis.onvoiceschanged = function () { voice = pickVoice(); };
+  }
 
-  renderer.render(scene, camera);
-}
-animate();
+  function setHint(text) {
+    if (!text) { hint.style.display = 'none'; hint.textContent = ''; return; }
+    hint.style.display = 'block';
+    hint.textContent = text;
+  }
 
-function resize() {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  // على الشاشات الطويلة نبعّد الكاميرا شوية عشان القلب يبان كامل
-  camera.position.z = camera.aspect < 0.62 ? 4.9 : 4.4;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-}
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', () => setTimeout(resize, 250));
-resize();
+  function textOnly(why) {
+    caption.textContent = cfg.message;
+    caption.className = 'on';
+    sign.className = 'on';
+    setHint(why);
+    speaking = true; window.__giftSpeaking = true;
+    setTimeout(function () { speaking = false; window.__giftSpeaking = false; }, 1500 + cfg.message.length * 55);
+  }
 
-/* ============================================================
-   الكاميرا (اختيارية — لو مش متاحة بنكمل من غيرها)
-   ============================================================ */
-const video = document.getElementById('cam');
-const bgEl = document.getElementById('bg');
-const veil = document.getElementById('veil');
-const flipBtn = document.getElementById('flipBtn');
-const hintEl = document.getElementById('hint');
-let stream = null;
-let facing = 'user';
-let cameraOn = false;
+  function speakMessage() {
+    if (!speechOK) { textOnly('المتصفح ده مش بيدعم الصوت — الرسالة مكتوبة هنا.'); return; }
+    if (!soundOn) { textOnly('الصوت مقفول — الرسالة مكتوبة هنا.'); return; }
+    if (!voice) voice = pickVoice();
+    if (!voice) {
+      var waited = 0;
+      var iv = setInterval(function () {
+        voice = pickVoice(); waited += 200;
+        if (voice) { clearInterval(iv); speakMessage(); }
+        else if (waited >= 2000) { clearInterval(iv); textOnly('مفيش صوت عربي على الجهاز — الرسالة مكتوبة هنا.'); }
+      }, 200);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(cfg.message);
+      u.lang = cfg.lang;
+      u.voice = voice;
+      u.rate = 0.95; u.pitch = 1.02; u.volume = 1;
+      caption.textContent = ''; caption.className = 'on'; sign.className = '';
+      var words = cfg.message.split(' '), shown = 0;
+      u.onstart = function () {
+        speaking = true; window.__giftSpeaking = true;
+        var step = Math.max(170, (cfg.message.length * 62) / words.length);
+        var t = setInterval(function () {
+          shown++;
+          caption.textContent = words.slice(0, shown).join(' ');
+          if (shown >= words.length) clearInterval(t);
+        }, step);
+      };
+      u.onend = u.onerror = function () {
+        speaking = false; window.__giftSpeaking = false;
+        caption.textContent = cfg.message; caption.className = 'on'; sign.className = 'on';
+      };
+      speaking = true; window.__giftSpeaking = true;
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      textOnly('الصوت مش شغال على المتصفح ده — الرسالة مكتوبة هنا.');
+    }
+  }
 
-async function openCamera(which = facing) {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
-  try {
-    const s = await navigator.mediaDevices.getUserMedia({
+  function openCamera(which) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+    return navigator.mediaDevices.getUserMedia({
       video: { facingMode: which, width: { ideal: 1280 }, height: { ideal: 720 } },
       audio: false
+    }).then(function (s) {
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); }
+      stream = s; video.srcObject = s;
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+      video.style.transform = which === 'user' ? 'scaleX(-1)' : 'none';
+      facing = which; camOn = true;
+      video.className = 'on'; veil.className = 'on'; bg.className = '';
+      setHint('');
+      camBtn.style.background = 'linear-gradient(135deg,#4d8dff,#7c5cff)';
+      camBtn.style.borderColor = 'transparent';
+      return true;
+    }).catch(function () { camOn = false; return false; });
+  }
+
+  function openGift() {
+    if (opened) return;
+    opened = true;
+    try { if (speechOK) { var s = new SpeechSynthesisUtterance(' '); s.volume = 0; s.lang = cfg.lang; window.speechSynthesis.speak(s); } } catch (e) {}
+    gate.className = 'out';
+    setTimeout(function () { gate.style.display = 'none'; }, 750);
+    ui.className = 'on';
+    document.body.className = 'css-heart';
+
+    openCamera('user').then(function (ok) {
+      if (!ok) {
+        bg.className = 'on'; veil.className = '';
+        setHint('مفيش كاميرا متاحة — بس الهدية شغالة. اضغط "اسمع الرسالة".');
+      }
+      setTimeout(speakMessage, 900);
+      if (window.__gift3d) { try { window.__gift3d(); } catch (e) {} }
     });
-    if (stream) stream.getTracks().forEach(t => t.stop());
-    stream = s;
-    video.srcObject = s;
-    await video.play().catch(() => {});
-    video.style.transform = which === 'user' ? 'scaleX(-1)' : 'none';
-    facing = which;
-    video.classList.add('on');
-    veil.classList.add('on');
-    bgEl.classList.remove('on');
-    cameraOn = true;
-    return true;
-  } catch (e) {
-    cameraOn = false;
-    return false;
   }
-}
 
-function showFallback(why) {
-  bgEl.classList.add('on');
-  veil.classList.remove('on');
-  video.classList.remove('on');
-  flipBtn.style.display = 'none';
-  hintEl.style.display = 'block';
-  hintEl.textContent = why || 'الكاميرا مش متاحة هنا — الهدية شغالة عادي.';
-}
+  $('openBtn').addEventListener('click', openGift);
+  playBtn.addEventListener('click', function () { setTimeout(speakMessage, 60); });
+  muteBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    muteBtn.querySelector('.ic-on').style.display = soundOn ? '' : 'none';
+    muteBtn.querySelector('.ic-off').style.display = soundOn ? 'none' : '';
+    if (!soundOn && speechOK) window.speechSynthesis.cancel();
+  });
+  /* زر الكاميرا: بيشتغل على طول لو الجهاز بيدعمها، وبيقول السبب لو مرفوضة */
+  camBtn.addEventListener('click', function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setHint('المتصفح ده مش بيدعم الكاميرا. الهدية شغالة من غيره.');
+      return;
+    }
+    var which = camOn ? (facing === 'user' ? 'environment' : 'user') : 'user';
+    setHint('بفتح الكاميرا…');
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: which, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false
+    }).then(function (s) {
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); }
+      stream = s; video.srcObject = s;
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+      video.style.transform = which === 'user' ? 'scaleX(-1)' : 'none';
+      facing = which; camOn = true;
+      video.className = 'on'; veil.className = 'on'; bg.className = '';
+      camBtn.style.background = 'linear-gradient(135deg,#4d8dff,#7c5cff)';
+      camBtn.style.borderColor = 'transparent';
+      setHint('');
+    }).catch(function (err) {
+      var n = (err && err.name) || 'خطأ';
+      var why = n === 'NotAllowedError' ? 'رفضت إذن الكاميرا. من إعدادات سفاري/كروم: اسمح بالكاميرا وبعدين اضغط الزر تاني.'
+              : n === 'NotFoundError' ? 'مفيش كاميرا متاحة على الجهاز ده.'
+              : n === 'NotReadableError' ? 'الكاميرا مشغولة بتطبيق تاني.'
+              : 'الكاميرا مش شغالة (' + n + ').';
+      setHint(why);
+    });
+  });
 
-/* ============================================================
-   الصوت
-   ============================================================ */
-const playBtn = document.getElementById('playBtn');
-const muteBtn = document.getElementById('muteBtn');
-const caption = document.getElementById('caption');
-const sign = document.getElementById('sign');
-let soundOn = true;
-let arabicVoice = null;
+  window.__giftBase = { isOpen: function () { return opened; }, isSpeaking: function () { return speaking; }, cfg: cfg };
 
-function pickVoice() {
-  if (!window.speechSynthesis) return null;
-  const vs = speechSynthesis.getVoices() || [];
-  const ar = vs.filter(v => (v.lang || '').toLowerCase().startsWith('ar'));
-  if (!ar.length) return null;
-  return ar.find(v => /ar-EG|egypt|maged|shakir|laila/i.test(v.lang + ' ' + v.name)) || ar[0];
-}
-if (window.speechSynthesis) {
-  arabicVoice = pickVoice();
-  speechSynthesis.onvoiceschanged = () => { arabicVoice = pickVoice(); };
-}
+  /* خطاف للتجربة الآلية */
+  window.__gift = {
+    config: cfg,
+    open: openGift,
+    play: speakMessage,
+    status: function () {
+      return {
+        opened: opened, cameraOn: camOn, speaking: speaking, soundOn: soundOn,
+        has3d: !!window.__gift3d, cssHeart: document.body.className.indexOf('css-heart') >= 0,
+        canvas: !!document.querySelector('#stage canvas'),
+        voices: speechOK ? window.speechSynthesis.getVoices().map(function (v) { return v.lang + ' ' + v.name; }) : [],
+        caption: caption.textContent,
+        hint: hint.textContent
+      };
+    }
+  };
+})();
+</script>
 
-/* فك قفل الصوت على iOS جوه أول لمسة */
-function unlockAudio() {
-  if (!window.speechSynthesis) return;
+<!-- ============================================================
+     الترقية: مجسم 3D حقيقي فوق الكاميرا (three.js).
+     لو فشل تحميله أو الجهاز مش بيدعم WebGL، القلب البديل بيفضل ظاهر.
+     ============================================================ -->
+<script type="module">
+let THREE = null;
+for (const url of [
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js'
+]) {
+  try { THREE = await import(url); break; } catch (e) { /* جرّب اللي بعده */ }
+}
+if (THREE) {
   try {
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0;
-    u.lang = GIFT.voice.lang;
-    speechSynthesis.speak(u);
-    speechSynthesis.cancel();
-  } catch (e) {}
-}
+    const stage = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    stage.appendChild(renderer.domElement);
 
-function speakMessage() {
-  if (!window.speechSynthesis || !soundOn) {
-    // من غير صوت: النص بيظهر لوحده
-    caption.classList.add('on');
-    caption.textContent = GIFT.message;
-    sign.classList.add('on');
-    speaking = true;
-    setTimeout(() => { speaking = false; }, 1200 + GIFT.message.length * 60);
-    return;
-  }
-  if (!arabicVoice) {
-    // مفيش صوت عربي على الجهاز: منقراش العربي بصوت إنجليزي ملخبط
-    caption.textContent = GIFT.message;
-    caption.classList.add('on');
-    sign.classList.add('on');
-    hintEl.style.display = 'block';
-    hintEl.textContent = 'جهازك مفيهوش صوت عربي متاح — الرسالة مكتوبة هنا.';
-    speaking = true;
-    setTimeout(() => { speaking = false; }, 1000 + GIFT.message.length * 60);
-    return;
-  }
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(GIFT.message);
-    u.lang = GIFT.voice.lang;
-    if (arabicVoice) u.voice = arabicVoice;
-    u.rate = GIFT.voice.rate;
-    u.pitch = GIFT.voice.pitch;
-    u.volume = 1;
+    const scene = new THREE.Scene();
 
-    caption.textContent = '';
-    caption.classList.add('on');
-    sign.classList.remove('on');
+    (function env() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, '#3a1230'); grad.addColorStop(0.45, '#ff9dbb');
+      grad.addColorStop(0.6, '#ff4f7d'); grad.addColorStop(1, '#120309');
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+      g.fillStyle = 'rgba(255,255,255,.95)';
+      g.beginPath(); g.ellipse(150, 70, 70, 34, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(180,160,255,.55)';
+      g.beginPath(); g.ellipse(380, 120, 90, 40, 0, 0, Math.PI * 2); g.fill();
+      const tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      scene.environment = tex;
+    })();
 
-    let shown = 0;
-    const words = GIFT.message.split(' ');
-    u.onstart = () => {
-      speaking = true;
-      playBtn.classList.remove('primary');
-      // النص بيظهر مع الكلام
-      const step = Math.max(160, (GIFT.message.length * 62) / words.length);
-      const timer = setInterval(() => {
-        shown++;
-        caption.textContent = words.slice(0, shown).join(' ');
-        if (shown >= words.length) clearInterval(timer);
-      }, step);
-    };
-    u.onend = () => {
-      speaking = false;
-      caption.textContent = GIFT.message;
-      caption.classList.add('on');
-      sign.classList.add('on');
-      playBtn.classList.add('primary');
-    };
-    u.onerror = () => {
-      speaking = false;
-      caption.textContent = GIFT.message;
-      caption.classList.add('on');
-      sign.classList.add('on');
-    };
-    speaking = true;
-    speechSynthesis.speak(u);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 60);
+    camera.position.set(0, 0, 4.4);
+    camera.lookAt(0, 0, 0);
+
+    scene.add(new THREE.AmbientLight(0xffd9e6, 0.75));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.2, 3, 3.4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff6b9d, 2.0); rim.position.set(-2.6, -1.2, 1.8); scene.add(rim);
+    const back = new THREE.PointLight(0x8b5cff, 3.0, 12); back.position.set(0, 0.4, -2.4); scene.add(back);
+
+    function radial(inner, outer, size) {
+      size = size || 256;
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, inner); grad.addColorStop(1, outer);
+      g.fillStyle = grad; g.fillRect(0, 0, size, size);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: radial('rgba(255,70,130,.75)', 'rgba(255,70,130,0)'),
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9
+    }));
+    halo.scale.set(2.4, 2.4, 1);
+    halo.position.z = -0.6;
+    scene.add(halo);
+
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0, -0.95);
+    heartShape.bezierCurveTo(0.05, -0.7, 1.15, -0.1, 1.15, 0.55);
+    heartShape.bezierCurveTo(1.15, 1.05, 0.7, 1.32, 0.36, 1.32);
+    heartShape.bezierCurveTo(0.14, 1.32, 0.04, 1.22, 0, 1.12);
+    heartShape.bezierCurveTo(-0.04, 1.22, -0.14, 1.32, -0.36, 1.32);
+    heartShape.bezierCurveTo(-0.7, 1.32, -1.15, 1.05, -1.15, 0.55);
+    heartShape.bezierCurveTo(-1.15, -0.1, -0.05, -0.7, 0, -0.95);
+
+    const heartGeo = new THREE.ExtrudeGeometry(heartShape, {
+      depth: 0.5, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.16,
+      bevelSegments: 12, curveSegments: 40
+    });
+    heartGeo.center();
+    heartGeo.scale(0.36, 0.36, 0.36);
+
+    const heartMat = new THREE.MeshPhysicalMaterial({
+      color: 0xff2f5e, emissive: 0xd1003a, emissiveIntensity: 0.55,
+      roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.15,
+      sheen: 1, sheenColor: 0xffa6c1
+    });
+    const heart = new THREE.Mesh(heartGeo, heartMat);
+    heart.position.y = 0.12;
+    scene.add(heart);
+
+    const shine = new THREE.Mesh(
+      new THREE.SphereGeometry(0.13, 24, 18),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    shine.scale.set(1.1, 0.75, 0.35);
+    shine.position.set(-0.16, 0.3, 0.22);
+    heart.add(shine);
+
+    const COUNT = 150;
+    const pos = new Float32Array(COUNT * 3);
+    const seeds = new Float32Array(COUNT);
+    for (let i = 0; i < COUNT; i++) {
+      const r = 0.55 + Math.random() * 0.95;
+      const a = Math.random() * Math.PI * 2;
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 1.5;
+      pos[i * 3 + 2] = Math.sin(a) * r * 0.6 - 0.3;
+      seeds[i] = Math.random() * Math.PI * 2;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      size: 0.035, map: radial('rgba(255,255,255,1)', 'rgba(255,190,215,0)', 64),
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      color: 0xffd0de, opacity: 0.75, sizeAttenuation: true
+    }));
+    scene.add(particles);
+
+    const clock = new THREE.Clock();
+    function beat(t) {
+      const p = (t % 1.15) / 1.15;
+      return Math.exp(-Math.pow((p - 0.08) / 0.07, 2)) +
+             Math.exp(-Math.pow((p - 0.30) / 0.09, 2)) * 0.6;
+    }
+
+    let firstFrame = true;
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const k = beat(t);
+      const spk = !!window.__giftSpeaking;
+      const amp = spk ? 0.085 : 0.05;
+
+      heart.scale.setScalar(1 + k * amp);
+      heart.position.y = 0.12 + Math.sin(t * 0.9) * 0.045;
+      heart.rotation.y = Math.sin(t * 0.45) * 0.34;
+      heart.rotation.z = Math.sin(t * 0.62) * 0.05;
+      heart.rotation.x = Math.sin(t * 0.38) * 0.06;
+      heartMat.emissiveIntensity = 0.45 + k * 0.35;
+      halo.material.opacity = 0.55 + k * 0.35;
+      halo.scale.setScalar(2.3 + k * 0.22);
+
+      const arr = pGeo.attributes.position.array;
+      for (let i = 0; i < COUNT; i++) {
+        arr[i * 3 + 1] += 0.0022 + Math.sin(t + seeds[i]) * 0.0009;
+        if (arr[i * 3 + 1] > 1.0) arr[i * 3 + 1] = -1.0;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+      particles.rotation.y = t * 0.06;
+
+      renderer.render(scene, camera);
+      if (firstFrame) { firstFrame = false; document.body.classList.remove('css-heart'); }
+    }
+    animate();
+
+    function resize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.position.z = camera.aspect < 0.62 ? 4.9 : 4.4;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', function () { setTimeout(resize, 250); });
+    resize();
+
+    window.__gift3d = function () { document.body.classList.remove('css-heart'); };
+    if (window.__giftBase && window.__giftBase.isOpen()) window.__gift3d();
   } catch (e) {
-    caption.textContent = GIFT.message;
-    caption.classList.add('on');
-    sign.classList.add('on');
+    /* سيب القلب البديل ظاهر */
   }
-}
-
-muteBtn.addEventListener('click', () => {
-  soundOn = !soundOn;
-  muteBtn.querySelector('.ic-on').style.display = soundOn ? '' : 'none';
-  muteBtn.querySelector('.ic-off').style.display = soundOn ? 'none' : '';
-  if (!soundOn && window.speechSynthesis) speechSynthesis.cancel();
-});
-playBtn.addEventListener('click', () => { unlockAudio(); setTimeout(speakMessage, 60); });
-flipBtn.addEventListener('click', () => openCamera(facing === 'user' ? 'environment' : 'user'));
-
-/* ============================================================
-   البداية
-   ============================================================ */
-const gate = document.getElementById('gate');
-const ui = document.getElementById('ui');
-let started = false;
-
-document.getElementById('openBtn').addEventListener('click', async () => {
-  unlockAudio();                 // لازم جوه اللمسة على iOS
-  gate.classList.add('out');
-  setTimeout(() => { gate.style.display = 'none'; }, 750);
-  ui.classList.add('on');
-  started = true;
-
-  const ok = await openCamera('user');
-  if (!ok) showFallback('مفيش كاميرا متاحة — بس الهدية شغالة. اضغط "اسمع الرسالة".');
-
-  // الرسالة بتبدأ لوحدها بعد لحظة
-  setTimeout(speakMessage, 900);
-});
-
-window.addEventListener('beforeunload', () => {
-  if (stream) stream.getTracks().forEach(t => t.stop());
-  if (window.speechSynthesis) speechSynthesis.cancel();
-});
-
-/* خطاف للتجربة الآلية */
-window.__gift = {
-  config: GIFT,
-  status: () => ({
-    started, cameraOn, speaking, soundOn,
-    voices: window.speechSynthesis ? speechSynthesis.getVoices().map(v => v.lang + ' ' + v.name) : [],
-    speakingNow: window.speechSynthesis ? speechSynthesis.speaking : false,
-    canvas: !!stage.querySelector('canvas'),
-    caption: caption.textContent,
-    hasGUM: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
-  }),
-  play: speakMessage,
-  open: () => document.getElementById('openBtn').click()
-};
-
-if (/[?&]autostart/.test(location.search)) {
-  setTimeout(() => document.getElementById('openBtn').click(), 500);
 }
 </script>
 </body>
